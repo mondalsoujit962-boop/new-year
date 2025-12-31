@@ -1,0 +1,125 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.hero {
+  height: 100vh;
+  background: url('bg.jpg') center/cover no-repeat;
+  position: relative;
+  color: gold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+}
+
+#outsideText {
+  font-family: 'Cinzel', serif;
+  font-size: 3rem;
+  z-index: 2;
+  margin-bottom: 20px;
+}
+
+.countdown {
+  position: absolute;
+  top: 30px;
+  font-size: 1.5rem;
+  z-index: 2;
+}
+
+.door-scene {
+  width: 320px;
+  height: 420px;
+  position: relative;
+  perspective: 1200px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  background: linear-gradient(#5a3a1a, #2b170a);
+  transition: transform 2.5s ease;
+}
+
+.left { left: 0; transform-origin: left; }
+.right { right: 0; transform-origin: right; }
+
+.open .left { transform: rotateY(-120deg); }
+.open .right { transform: rotateY(120deg); }
+
+.glass {
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,215,0,.5);
+}
+
+.inside {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 2s;
+  z-index: 3;
+}
+
+.inside.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden { display: none; }
+
+/* 🎈 Balloons */
+.balloons span {
+  position: absolute;
+  bottom: -150px;
+  width: 40px;
+  height: 55px;
+  border-radius: 50%;
+  animation: float 10s infinite linear;
+}
+
+.balloons span:nth-child(1){ left:10%; background:gold; }
+.balloons span:nth-child(2){ left:25%; background:white; }
+.balloons span:nth-child(3){ left:40%; background:navy; }
+.balloons span:nth-child(4){ left:60%; background:gold; }
+.balloons span:nth-child(5){ left:75%; background:silver; }
+.balloons span:nth-child(6){ left:90%; background:navy; }
+
+@keyframes float {
+  to { transform: translateY(-120vh); }
+}
+
+/* ✨ Sparkles */
+.sparkles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  box-shadow: 0 0 15px gold;
+  animation: sparkle 3s forwards;
+}
+
+@keyframes sparkle {
+  to { opacity: 0; transform: scale(0); }
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+}
